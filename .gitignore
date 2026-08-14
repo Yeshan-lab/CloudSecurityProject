@@ -1,0 +1,13 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.tfvars
+.terraform.lock.hcl
+
+# AWS credentials
+*.pem
+*.key
+
+# VS Code
+.vscode/
