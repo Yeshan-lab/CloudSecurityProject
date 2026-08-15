@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Security Baseline Framework for SMBs | Final Year Project</title>
+<meta name="description" content="Designing and implementing a cost-effective cloud security baseline for small and medium-sized businesses using AWS and Terraform. A final year project by Yeshan Fernando, London Metropolitan University.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231fe7c8' d='M12 1 3 5v6c0 5.2 3.6 9.9 9 11 5.4-1.1 9-5.8 9-11V5l-9-4Zm0 2.2 7 3.1V11c0 4.2-2.8 8.1-7 9.1-4.2-1-7-4.9-7-9.1V6.3l7-3.1Z'/%3E%3Cpath fill='%231fe7c8' d='m10.7 13.6-2-2-1.4 1.4 3.4 3.4 6-6-1.4-1.4z'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<header class="nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Cloud Security Baseline Framework, back to top">
+      <span class="brand-mark"><i class="fa-solid fa-shield-halved"></i></span>
+      <span class="brand-text">CSBF<span class="brand-sub">.smb</span></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#overview" class="nav-link">Overview</a>
+      <a href="#architecture" class="nav-link">Architecture</a>
+      <a href="#controls" class="nav-link">Controls</a>
+      <a href="#status" class="nav-link">Status</a>
+      <a href="#stack" class="nav-link">Stack</a>
+      <a href="#research" class="nav-link">Research</a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="glow glow-teal"></span>
+      <span class="glow glow-blue"></span>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="live-dot" aria-hidden="true"></span>
+          FINAL YEAR PROJECT — CNCS — LONDON METROPOLITAN UNIVERSITY
+        </p>
+
+        <h1>Cloud Security Baseline Framework <span class="accent-text">for SMBs</span></h1>
+
+        <p class="hero-sub">Designing and Implementing a Cost-Effective Cloud Security Baseline for Small and Medium-Sized Businesses using AWS and Terraform</p>
+
+        <div class="hero-byline">
+          <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+          <span>Developed by <strong>Yeshan Fernando</strong></span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#architecture" class="btn btn-primary">
+            View Architecture <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <a href="#controls" class="btn btn-ghost">Security Controls</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="terminal-window">
+          <div class="terminal-bar">
+            <span class="tdot tdot-r"></span><span class="tdot tdot-y"></span><span class="tdot tdot-g"></span>
+            <span class="terminal-title">terraform · apply — baseline.tf</span>
+          </div>
+          <pre class="terminal-body" id="terminalBody" aria-hidden="true"></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker">
+      <div class="ticker-track" id="tickerTrack">
+        <span>SECURITY CONTROLS: 08</span>
+        <span>IaC COVERAGE: 100%</span>
+        <span>AUDIT LOGGING: MULTI-REGION</span>
+        <span>PUBLIC S3 EXPOSURE: 0</span>
+        <span>IMDSv2: ENFORCED</span>
+        <span>FRAMEWORK: AWS + TERRAFORM</span>
+        <span>SECURITY CONTROLS: 08</span>
+        <span>IaC COVERAGE: 100%</span>
+        <span>AUDIT LOGGING: MULTI-REGION</span>
+        <span>PUBLIC S3 EXPOSURE: 0</span>
+        <span>IMDSv2: ENFORCED</span>
+        <span>FRAMEWORK: AWS + TERRAFORM</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OVERVIEW ============ -->
+  <section class="section" id="overview">
+    <div class="section-inner">
+      <div class="section-head reveal">
+        <p class="eyebrow-label">// 01 — Overview</p>
+        <h2>Cloud adoption without a security baseline</h2>
+      </div>
+
+      <div class="overview-grid">
+        <div class="overview-text reveal">
+          <p>Small and medium-sized businesses are moving to the cloud faster than they are securing it. AWS makes it possible to launch a production environment in minutes — but that same speed means storage, networking, and identity are frequently left at their default, insecure settings.</p>
+          <p>None of the risks on the right require a large security team to fix. They require a baseline. This project defines and deploys that baseline entirely through Infrastructure as Code, so every control is enforced automatically, the same way, every time — with no manual console configuration to forget or misconfigure.</p>
+        </div>
+
+        <ul class="risk-list reveal">
+          <li class="risk-item">
+            <i class="fa-solid fa-database" aria-hidden="true"></i>
+            <div>
+              <h3>Misconfigured storage</h3>
+              <p>Object storage left publicly readable or writable by default, exposing customer and business data.</p>
+            </div>
+          </li>
+          <li class="risk-item">
+            <i class="fa-solid fa-key" aria-hidden="true"></i>
+            <div>
+              <h3>Excessive permissions</h3>
+              <p>IAM users and roles granted broad, standing access far beyond what their function requires.</p>
+            </div>
+          </li>
+          <li class="risk-item">
+            <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
+            <div>
+              <h3>Lack of monitoring</h3>
+              <p>No visibility into account activity, so unusual or malicious behaviour goes unnoticed.</p>
+            </div>
+          </li>
+          <li class="risk-item">
+            <i class="fa-solid fa-file-circle-xmark" aria-hidden="true"></i>
+            <div>
+              <h3>Poor logging practices</h3>
+              <p>API calls and configuration changes go unrecorded, leaving no trail for investigation.</p>
+            </div>
+          </li>
+          <li class="risk-item">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+            <div>
+              <h3>Publicly exposed resources</h3>
+              <p>Security groups left open to 0.0.0.0/0 on ports that were never meant to face the internet.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ARCHITECTURE ============ -->
+  <section class="section section-alt" id="architecture">
+    <div class="section-inner">
+      <div class="section-head reveal">
+        <p class="eyebrow-label">// 02 — Architecture</p>
+        <h2>Baseline network &amp; monitoring architecture</h2>
+        <p class="section-desc">Every request into the environment follows the same predictable, monitored path — from the public internet, through a controlled network boundary, to a hardened compute host, with every action recorded along the way.</p>
+      </div>
+
+      <div class="diagram reveal">
+        <div class="diagram-node">
+          <div class="node-icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
+          <div class="node-content">
+            <span class="node-tag">EDGE</span>
+            <h3>Internet</h3>
+            <p>Client and administrator traffic originates here.</p>
+          </div>
+        </div>
+
+        <div class="connector"><span class="pulse"></span><i class="fa-solid fa-chevron-down arrow" aria-hidden="true"></i></div>
+
+        <div class="diagram-node">
+          <div class="node-icon"><i class="fa-solid fa-door-open" aria-hidden="true"></i></div>
+          <div class="node-content">
+            <span class="node-tag">GATEWAY</span>
+            <h3>Internet Gateway</h3>
+            <p>Managed, redundant ingress and egress point for the VPC.</p>
+          </div>
+        </div>
+
+        <div class="connector"><span class="pulse"></span><i class="fa-solid fa-chevron-down arrow" aria-hidden="true"></i></div>
+
+        <div class="diagram-node">
+          <div class="node-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div>
+          <div class="node-content">
+            <span class="node-tag">10.0.0.0/16</span>
+            <h3>VPC</h3>
+            <p>Isolated, custom-built network boundary for the baseline.</p>
+          </div>
+        </div>
+
+        <div class="connector"><span class="pulse"></span><i class="fa-solid fa-chevron-down arrow" aria-hidden="true"></i></div>
+
+        <div class="diagram-node">
+          <div class="node-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+          <div class="node-content">
+            <span class="node-tag">10.0.1.0/24</span>
+            <h3>Public Subnet</h3>
+            <p>Segmented address range reserved for internet-facing resources.</p>
+          </div>
+        </div>
+
+        <div class="connector" style="--accent: var(--teal)"><span class="pulse"></span><i class="fa-solid fa-chevron-down arrow" aria-hidden="true"></i></div>
+
+        <div class="diagram-node" style="--accent: var(--teal)">
+          <div class="node-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
+          <div class="node-content">
+            <span class="node-tag">COMPUTE</span>
+            <h3>EC2 Instance</h3>
+            <p>Hardened Amazon Linux 2023 host with IMDSv2 enforced.</p>
+          </div>
+        </div>
+
+        <div class="connector" style="--accent: var(--amber)"><span class="pulse"></span><i class="fa-solid fa-chevron-down arrow" aria-hidden="true"></i></div>
+
+        <div class="diagram-node" style="--accent: var(--amber)">
+          <div class="node-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></div>
+          <div class="node-content">
+            <span class="node-tag">AUDIT LOG</span>
+            <h3>CloudTrail</h3>
+            <p>Multi-region recorder of every API call made in the account.</p>
+          </div>
+        </div>
+
+        <div class="connector" style="--accent: var(--amber)"><span class="pulse"></span><i class="fa-solid fa-chevron-down arrow" aria-hidden="true"></i></div>
+
+        <div class="diagram-node" style="--accent: var(--amber)">
+          <div class="node-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div>
+          <div class="node-content">
+            <span class="node-tag">MONITORING</span>
+            <h3>CloudWatch Logs</h3>
+            <p>Centralised log aggregation, retention, and alerting.</p>
+          </div>
+        </div>
+
+        <div class="connector" style="--accent: var(--teal)"><span class="pulse"></span><i class="fa-solid fa-chevron-down arrow" aria-hidden="true"></i></div>
+
+        <div class="diagram-node" style="--accent: var(--teal)">
+          <div class="node-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></div>
+          <div class="node-content">
+            <span class="node-tag">STORAGE</span>
+            <h3>S3 Secure Storage</h3>
+            <p>Encrypted, versioned, private-by-default object storage.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECURITY CONTROLS ============ -->
+  <section class="section" id="controls">
+    <div class="section-inner">
+      <div class="section-head reveal">
+        <p class="eyebrow-label">// 03 — Security Controls</p>
+        <h2>Eight controls, one baseline</h2>
+        <p class="section-desc">Each control maps directly to a risk identified above, enforced automatically at deploy time by Terraform — not configured by hand, and not optional.</p>
+      </div>
+
+      <div class="controls-grid reveal">
+        <article class="control-card" style="--card-accent: var(--amber)">
+          <div class="control-top">
+            <span class="control-id">CTRL-01</span>
+            <span class="control-category">IDENTITY</span>
+          </div>
+          <div class="control-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></div>
+          <h3>IAM Access Control</h3>
+          <ul>
+            <li>Least privilege principles</li>
+            <li>User and group-based permissions</li>
+          </ul>
+        </article>
+
+        <article class="control-card" style="--card-accent: var(--teal)">
+          <div class="control-top">
+            <span class="control-id">CTRL-02</span>
+            <span class="control-category">DATA</span>
+          </div>
+          <div class="control-icon"><i class="fa-solid fa-box-archive" aria-hidden="true"></i></div>
+          <h3>S3 Security</h3>
+          <ul>
+            <li>Encryption enabled</li>
+            <li>Versioning enabled</li>
+            <li>Public access blocked</li>
+          </ul>
+        </article>
+
+        <article class="control-card" style="--card-accent: var(--blue)">
+          <div class="control-top">
+            <span class="control-id">CTRL-03</span>
+            <span class="control-category">AUDIT</span>
+          </div>
+          <div class="control-icon"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i></div>
+          <h3>CloudTrail Auditing</h3>
+          <ul>
+            <li>Multi-region logging</li>
+            <li>Continuous activity monitoring</li>
+          </ul>
+        </article>
+
+        <article class="control-card" style="--card-accent: var(--blue)">
+          <div class="control-top">
+            <span class="control-id">CTRL-04</span>
+            <span class="control-category">NETWORK</span>
+          </div>
+          <div class="control-icon"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i></div>
+          <h3>VPC Security</h3>
+          <ul>
+            <li>Custom VPC</li>
+            <li>Controlled network segmentation</li>
+          </ul>
+        </article>
+
+        <article class="control-card" style="--card-accent: var(--blue)">
+          <div class="control-top">
+            <span class="control-id">CTRL-05</span>
+            <span class="control-category">NETWORK</span>
+          </div>
+          <div class="control-icon"><i class="fa-solid fa-shield" aria-hidden="true"></i></div>
+          <h3>Security Groups</h3>
+          <ul>
+            <li>Firewall-based access control</li>
+            <li>Restricted inbound traffic</li>
+          </ul>
+        </article>
+
+        <article class="control-card" style="--card-accent: var(--blue)">
+          <div class="control-top">
+            <span class="control-id">CTRL-06</span>
+            <span class="control-category">NETWORK</span>
+          </div>
+          <div class="control-icon"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></div>
+          <h3>VPC Flow Logs</h3>
+          <ul>
+            <li>Network traffic monitoring</li>
+            <li>Activity visibility</li>
+          </ul>
+        </article>
+
+        <article class="control-card" style="--card-accent: var(--teal)">
+          <div class="control-top">
+            <span class="control-id">CTRL-07</span>
+            <span class="control-category">COMPUTE</span>
+          </div>
+          <div class="control-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
+          <h3>EC2 Security Hardening</h3>
+          <ul>
+            <li>IMDSv2 enforced</li>
+            <li>Secure SSH access</li>
+          </ul>
+        </article>
+
+        <article class="control-card" style="--card-accent: var(--amber)">
+          <div class="control-top">
+            <span class="control-id">CTRL-08</span>
+            <span class="control-category">AUTOMATION</span>
+          </div>
+          <div class="control-icon"><i class="fa-solid fa-code-branch" aria-hidden="true"></i></div>
+          <h3>Infrastructure as Code</h3>
+          <ul>
+            <li>Fully deployed using Terraform</li>
+            <li>Repeatable and automated deployment</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIVE STATUS ============ -->
+  <section class="section section-alt" id="status">
+    <div class="section-inner">
+      <div class="section-head split reveal">
+        <div>
+          <p class="eyebrow-label">// 04 — Live Status</p>
+          <h2>Deployment status</h2>
+          <p class="section-desc">Reflects the state of the most recent <code>terraform apply</code> against the baseline environment.</p>
+        </div>
+        <div class="system-clock">
+          <span class="clock-label">SYSTEM TIME (UTC)</span>
+          <span class="clock-value" id="clockValue">--:--:--</span>
+        </div>
+      </div>
+
+      <div class="status-grid reveal">
+        <div class="status-card">
+          <div class="status-card-top"><i class="fa-solid fa-server" aria-hidden="true"></i><span class="status-name">EC2 Instance</span></div>
+          <div class="status-pill status-good"><span class="pulse-dot"></span>Online</div>
+          <p class="status-desc">Amazon Linux 2023 host running inside the public subnet.</p>
+          <span class="status-check">Last checked: just now</span>
+        </div>
+
+        <div class="status-card">
+          <div class="status-card-top"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span class="status-name">CloudTrail</span></div>
+          <div class="status-pill status-good"><span class="pulse-dot"></span>Active</div>
+          <p class="status-desc">Recording every API call across all enabled regions.</p>
+          <span class="status-check">Last checked: just now</span>
+        </div>
+
+        <div class="status-card">
+          <div class="status-card-top"><i class="fa-solid fa-network-wired" aria-hidden="true"></i><span class="status-name">VPC Flow Logs</span></div>
+          <div class="status-pill status-good"><span class="pulse-dot"></span>Active</div>
+          <p class="status-desc">Capturing accepted and rejected traffic at interface level.</p>
+          <span class="status-check">Last checked: just now</span>
+        </div>
+
+        <div class="status-card">
+          <div class="status-card-top"><i class="fa-solid fa-lock" aria-hidden="true"></i><span class="status-name">S3 Encryption</span></div>
+          <div class="status-pill status-good"><span class="pulse-dot"></span>Enabled</div>
+          <p class="status-desc">Server-side encryption applied to all objects at rest.</p>
+          <span class="status-check">Last checked: just now</span>
+        </div>
+
+        <div class="status-card">
+          <div class="status-card-top"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span class="status-name">S3 Versioning</span></div>
+          <div class="status-pill status-good"><span class="pulse-dot"></span>Enabled</div>
+          <p class="status-desc">Every object change preserved and recoverable.</p>
+          <span class="status-check">Last checked: just now</span>
+        </div>
+
+        <div class="status-card">
+          <div class="status-card-top"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span class="status-name">IMDSv2</span></div>
+          <div class="status-pill status-good"><span class="pulse-dot"></span>Enforced</div>
+          <p class="status-desc">Instance metadata requires a session token for every request.</p>
+          <span class="status-check">Last checked: just now</span>
+        </div>
+
+        <div class="status-card">
+          <div class="status-card-top"><i class="fa-solid fa-code-branch" aria-hidden="true"></i><span class="status-name">Terraform Deployment</span></div>
+          <div class="status-pill status-good"><span class="pulse-dot"></span>Successful</div>
+          <p class="status-desc">Most recent apply completed with zero manual changes.</p>
+          <span class="status-check">Last checked: just now</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TECH STACK ============ -->
+  <section class="section" id="stack">
+    <div class="section-inner">
+      <div class="section-head reveal">
+        <p class="eyebrow-label">// 05 — Technology Stack</p>
+        <h2>Built with</h2>
+      </div>
+
+      <div class="tech-grid reveal">
+        <div class="tech-card">
+          <i class="fa-solid fa-server" aria-hidden="true"></i>
+          <h3>AWS EC2</h3>
+          <p>Compute host for the baseline workload</p>
+        </div>
+        <div class="tech-card">
+          <i class="fa-solid fa-box-archive" aria-hidden="true"></i>
+          <h3>AWS S3</h3>
+          <p>Encrypted, versioned object storage</p>
+        </div>
+        <div class="tech-card">
+          <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+          <h3>AWS IAM</h3>
+          <p>Identity, roles &amp; least-privilege policy</p>
+        </div>
+        <div class="tech-card">
+          <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+          <h3>AWS CloudTrail</h3>
+          <p>Account-wide API audit logging</p>
+        </div>
+        <div class="tech-card">
+          <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+          <h3>AWS CloudWatch</h3>
+          <p>Log aggregation &amp; operational alerting</p>
+        </div>
+        <div class="tech-card">
+          <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+          <h3>AWS VPC</h3>
+          <p>Isolated network foundation</p>
+        </div>
+        <div class="tech-card">
+          <i class="fa-solid fa-cubes" aria-hidden="true"></i>
+          <h3>Terraform</h3>
+          <p>Infrastructure as Code provisioning</p>
+        </div>
+        <div class="tech-card">
+          <i class="fa-brands fa-linux" aria-hidden="true"></i>
+          <h3>Amazon Linux 2023</h3>
+          <p>Hardened, minimal host operating system</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH GAP ============ -->
+  <section class="section section-alt" id="research">
+    <div class="section-inner">
+      <div class="section-head reveal">
+        <p class="eyebrow-label">// 06 — Research Gap</p>
+        <h2>Why a simplified baseline</h2>
+      </div>
+
+      <div class="research-grid reveal">
+        <div class="research-text">
+          <p>Existing cloud security frameworks are often complex and expensive for SMBs.</p>
+          <p>Catalogues such as CIS Benchmarks or the NIST Cybersecurity Framework are comprehensive, but they are written for organisations with dedicated security teams and tooling budgets an SMB rarely has — adopting them in full is often impractical.</p>
+          <p>This project provides a simplified, cost-effective, and practical security baseline that can be deployed using AWS native services and Terraform automation — a realistic starting point an SMB can actually maintain.</p>
+        </div>
+
+        <div class="compare">
+          <div class="compare-card compare-before">
+            <span class="compare-tag"><i class="fa-solid fa-building" aria-hidden="true"></i>Existing Frameworks</span>
+            <ul>
+              <li>Broad, enterprise-scale control catalogues (CIS, NIST, ISO 27001)</li>
+              <li>Assume dedicated security staff and paid tooling</li>
+              <li>High implementation and maintenance overhead</li>
+            </ul>
+          </div>
+          <div class="compare-card compare-after">
+            <span class="compare-tag"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i>This Baseline</span>
+            <ul>
+              <li>Scoped to the risks SMBs actually face</li>
+              <li>Built entirely on native AWS services — no extra tooling cost</li>
+              <li>Deployed, verified, and torn down in minutes via Terraform</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+      <div>
+        <h3>Cloud Security Baseline Framework for SMBs</h3>
+        <p>Final Year Project</p>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <p>Computer Networking and Cloud Security (CNCS)</p>
+      <p>London Metropolitan University</p>
+      <p>Developed by Yeshan Fernando</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-tag">Built with AWS &amp; Terraform</span>
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
